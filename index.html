@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Unser Rezeptbuch</title>
+<meta name="claude:search" content="Ein Familien-Rezeptbuch auf Deutsch mit bebildertem Inhaltsverzeichnis: farbige Kacheln mit einer Zeichnung je Gericht, nach Kategorien sortiert und durchsuchbar. Man öffnet ein Gericht, stellt die Personenzahl ein und bekommt die Zutatenmengen umgerechnet, hakt Zutaten ab und erstellt daraus einen Einkaufszettel zum Abhaken. Kochbuch, Portionsrechner, Rezeptsammlung.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Caprasimo;src:url(caprasimo-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;font-weight:700;src:url(figtree-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1318);--ink:light-dark(#2a1520,#f8ecee);--soft:light-dark(#6d5560,#c5aeb7);--line:light-dark(#e6dadf,#43313a);--red:#d7352b;--field:light-dark(#fff,#2a1d24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #f0b323;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<main id="home">
+<style>
+#top{background:var(--red);color:#fff;padding-block:26px}
+#top .w{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+#top h1{font-size:clamp(34px,6vw,52px)}
+#q{flex:0 1 340px;height:48px;border:0;border-radius:24px;padding:0 20px;background:#fff;color:#2a1520;font-size:16px}
+#q::placeholder{color:#6d5560}
+#toc h2{font-size:26px;margin:34px 0 14px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,44%),1fr));gap:16px}
+.g a{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;color:#2a1520;text-decoration:none;transition:transform .15s}
+.g a:hover{transform:translateY(-3px)}
+.g svg{display:block;width:100%;height:auto}
+.g b{font:400 19px/1.15 Caprasimo,Georgia,serif;padding:2px 16px 4px}
+.g span{padding:0 16px 16px;font-size:14px}
+#none{padding:40px 0}
+</style>
+<header id="top"><div class="w"><h1>Unser Rezeptbuch</h1><input id="q" type="search" placeholder="Gericht oder Zutat suchen" aria-label="Gericht oder Zutat suchen"></div></header>
+<div class="w" id="toc"></div>
+</main>
+
+<main id="dish" hidden>
+<style>
+#hero{color:#2a1520;padding-block:18px 28px}
+#hero a.back{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;text-underline-offset:4px}
+#hero .h{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,4vw,56px);align-items:center}
+#hero svg{display:block;width:100%;max-width:430px;margin:auto}
+#hero h1{font-size:clamp(32px,5vw,52px)}
+#hero p{margin:12px 0 0}
+.var{display:inline-flex;margin-top:18px;border:2px solid #2a1520;border-radius:24px;overflow:hidden}
+.var button{border:0;background:none;min-height:44px;padding:0 20px;font-weight:700}
+.var [aria-pressed=true]{background:#2a1520;color:#fff}
+.st{display:flex;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.st button{width:52px;height:52px;border:0;border-radius:50%;background:#2a1520;color:#fff;font-size:26px;line-height:1}
+.st input{width:84px;height:60px;border:2px solid #2a1520;border-radius:14px;background:#fff;color:#2a1520;font:400 32px Caprasimo,Georgia,serif;text-align:center;appearance:textfield;-moz-appearance:textfield}
+.st input::-webkit-inner-spin-button{appearance:none}
+.st label{font-weight:700;font-size:19px}
+#hero .n{font-size:15px}
+.b{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);padding-block:32px}
+.b h2{font-size:28px;margin-bottom:10px}.b h3{font-size:19px;margin:24px 0 6px}
+.i{list-style:none;margin:0;padding:0}
+.i label{display:grid;grid-template-columns:24px 104px minmax(0,1fr);gap:12px;align-items:center;min-height:46px;border-bottom:1px solid var(--line);cursor:pointer;padding-block:6px}
+.i.x label{grid-template-columns:24px minmax(0,1fr)}
+.i input{width:22px;height:22px;accent-color:var(--red);margin:0}
+.i b{font-variant-numeric:tabular-nums}
+.i :checked~*{opacity:.45;text-decoration:line-through}
+.bt{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.cp{display:inline-flex;align-items:center;text-decoration:none;min-height:48px;padding:0 22px;border:0;border-radius:24px;background:var(--red);color:#fff;font-weight:700}.hint{font-size:15px;color:var(--soft);margin:12px 0 0}.cp.two{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+#steps ol{margin:0;padding:0;list-style:none;counter-reset:s}
+#steps ol li{counter-increment:s;padding:10px 0 10px 48px;position:relative;max-width:65ch}
+#steps ol li::before{content:counter(s);position:absolute;left:0;top:6px;font:400 26px Caprasimo,Georgia,serif;color:light-dark(#d7352b,#ff8b7d)}
+#steps ul{padding-left:20px;margin:0;max-width:65ch}#steps ul li{margin:6px 0}
+#steps table{border-collapse:collapse;width:100%;max-width:420px}#steps td{padding:8px 0;border-bottom:1px solid var(--line)}#steps td+td{font-weight:700;text-align:right}
+.src{color:var(--soft);font-size:15px;margin-top:28px}a{color:inherit}
+@media(max-width:640px){#hero .h,.b{grid-template-columns:minmax(0,1fr)}#hero svg{max-width:250px}.i label{grid-template-columns:24px 92px minmax(0,1fr)}}
+</style>
+<div id="hero"></div>
+<div class="w b"><section id="ing"></section><section id="steps"></section></div>
+</main>
+
+<main id="zettel" hidden>
+<style>
+#zettel{max-width:640px;margin:0 auto;padding:0 max(4vw,16px) 40px}
+#zh{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;margin:16px calc(-1*max(4vw,16px)) 0;padding:16px max(4vw,16px);color:#2a1520}
+#zh h1{font-size:clamp(24px,6vw,34px)}#zh p{margin:6px 0 0}#zh svg{display:block;width:96px}
+#zl{list-style:none;margin:16px 0 0;padding:0}
+#zl label{display:flex;gap:14px;align-items:center;min-height:56px;border-bottom:1px solid var(--line);font-size:19px;cursor:pointer;padding-block:8px}
+#zl input{flex:none;width:28px;height:28px;margin:0;accent-color:var(--red)}
+#zl b{margin-right:.4em}#zl :checked+span{opacity:.45;text-decoration:line-through}
+#zs{font-weight:700;margin:18px 0 0}
+#zb{margin-top:24px}#zettel .m{font-size:15px;color:var(--soft)}
+</style>
+<div id="zh"></div><p id="zs" aria-live="polite"></p><ul id="zl"></ul>
+<div class="bt" id="zb"></div><p class="m" id="zm"></p><p><a id="zr" href="#inhalt">Zum Rezept</a></p>
+</main>
+
+<script>
+/* ---------- Zeichnungen (200 x 200, Licht von links oben) ---------- */
+let seed=1;
+const R=(a=1,b=0)=>{seed=(seed*16807)%2147483647;return b+(a-b)*(seed/2147483647)};
+const C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const E=(x,y,a,b,f,e='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${e}/>`;
+const B=(x,y,w,h,r,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`;
+const P=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
+const L=(d,s,w,e='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
+const T=(x,y,a,s,c)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${c}</g>`;
+const SH='rgba(40,10,20,.2)';
+const spread=(n,r,fn,min=15)=>{const p=[];let k=0;while(p.length<n&&k++<900){const a=R(6.283),d=Math.sqrt(R())*r,x=100+Math.cos(a)*d,y=100+Math.sin(a)*d;if(p.every(q=>Math.hypot(q[0]-x,q[1]-y)>min))p.push([x,y])}return p.map(([x,y],i)=>T(x.toFixed(1),y.toFixed(1),R(360)|0,1,fn(i))).join('')};
+const plate=(c='#fff',i='#efe6e2')=>C(105,108,84,SH)+C(100,100,84,c)+C(100,100,62,i)+C(101,102,60,c);
+const bowl=(c,f)=>C(105,109,82,SH)+C(100,100,82,c)+C(100,100,70,'rgba(40,10,20,.22)')+C(100,102,68,f);
+const pan=f=>B(150,86,60,24,10,SH,'transform="rotate(-38 100 100) translate(4 8)"')+B(150,88,60,20,9,'#3b3238','transform="rotate(-38 100 100)"')+C(97,113,76,SH)+C(92,106,76,'#3b3238')+C(92,106,68,'#554850')+C(92,107,65,f);
+const nest=(c1,c2,w,r=50)=>{let s='';for(let i=0;i<46;i++){const a=R(6.283),d=R(r,4),x=100+Math.cos(a)*d*.5,y=100+Math.sin(a)*d*.5,q=R(r*.75,14),t=R(6.283),u=t+R(3.4,1.6);s+=L(`M${(x+Math.cos(t)*q).toFixed(1)} ${(y+Math.sin(t)*q).toFixed(1)}A${q.toFixed(1)} ${(q*R(1,.7)).toFixed(1)} 0 0 1 ${(x+Math.cos(u)*q).toFixed(1)} ${(y+Math.sin(u)*q).toFixed(1)}`,i%3?c1:c2,w)}return s};
+const leaf=(c='#4c9a3f',d='#2f6f2c')=>P('M0-13C9-9 9 5 0 13C-9 5-9-9 0-13Z',c)+L('M0-9V12',d,1.4);
+const rucola=()=>P('M0-16C5-14 6-9 3-7C9-7 9-1 4 0C8 2 7 7 2 7L1 18H-1L-2 7C-7 7-8 2-4 0C-9-1-9-7-3-7C-6-9-5-14 0-16Z','#4c9a3f')+L('M0-10V16','#2f6f2c',1.2);
+const shroom=(c='#f3e3cd',d='#a97b52')=>P('M-13 1C-14-13 14-13 13 1C12 5 5 4 4 4L5 13C3 16-3 16-5 13L-4 4C-5 4-12 5-13 1Z',d)+P('M-10 0C-10-9 10-9 10 0C8 2 3 1 2 1L3 12C1 13-1 13-3 12L-2 1C-3 1-8 2-10 0Z',c)+L('M-6 0C-3 2 3 2 6 0','#7a5236',1.4);
+const carrot=()=>C(0,0,9,'#d9661a')+C(-.6,-.6,7.6,'#f58a2c')+C(0,0,3,'#fbb066');
+const cube=(c,d,s=12)=>B(-s/2+1.5,-s/2+2,s,s,2,d)+B(-s/2,-s/2,s,s,2,c);
+const broc=()=>B(-3,2,6,13,2,'#9cc765')+C(-7,0,7,'#3d8b37')+C(7,0,7,'#3d8b37')+C(0,-6,8,'#4fa344')+C(-3,-7,3,'#75c062')+C(5,-2,2.5,'#75c062');
+const herb=()=>C(-3,0,3,'#4c9a3f')+C(3,0,3,'#4c9a3f')+C(0,-4,3,'#66b552');
+const pepper=(c='#d7352b')=>L('M-9 4C-6-7 6-7 9 4',c,6)+L('M-7 1C-4-5 3-6 6-1','rgba(255,255,255,.35)',1.6);
+const tart=f=>{let s='';for(let i=0;i<32;i++){const a=i*Math.PI/16;s+=C((100+Math.cos(a)*76).toFixed(1),(100+Math.sin(a)*76).toFixed(1),9.5,i%2?'#d9933f':'#e8aa55')}return C(106,110,84,SH)+s+C(100,100,74,'#c67d31')+C(100,101,68,f)};
+const spots=(n,r,c)=>spread(n,r,()=>E(0,0,R(9,3),R(6,2),c),12);
+const ART={
+pasta(){seed=7;return plate()+spread(34,50,()=>E(1.5,2,11,9,'#c99a4c')+E(0,0,11,9,'#f4d58d')+E(1,1,7,5,'#ddb060'),12)+spread(9,46,()=>P('M-14-3C-6-8 4 2 14-4L14 3C4 9-6-1-14 4Z','#d9596a')+L('M-11 0C-5-4 4 5 11 0','#f3a3a8',1.6),24)+spread(9,46,()=>cube('#fffdf6','#d8cfc0'),24)+spread(7,44,()=>C(0,0,6,'#8a5a34')+L('M-3-2C0 0 0 0 3-2M-3 2C0 1 0 1 3 3','#c1905c',1.6),26)+spread(8,50,()=>rucola(),26)},
+pancake(){let s=E(104,166,84,18,SH)+E(100,160,86,18,'#fff')+E(100,157,66,11,'#e9dcd8');for(let i=0;i<6;i++){const y=148-i*14,x=100+[0,3,-3,2,-2,1][i];s+=P(`M${x-58} ${y-7}V${y}A58 13 0 0 0 ${x+58} ${y}V${y-7}Z`,'#f7dc9c')+E(x,y-7,58,13,'#d08a3a')+E(x,y-8,54,11,'#e2a250')}return s+P('M52 70C58 62 140 60 150 72C154 82 146 84 145 98C144 108 136 106 136 96C136 86 128 88 126 92C122 104 116 124 109 122C102 119 106 98 98 90C88 86 82 92 80 106C78 114 70 112 70 102C70 90 48 82 52 70Z','#a8481e','opacity=".85"')+T(100,62,0,1,P('M-17-4L4-11L18-3L-3 5Z','#fff0a8')+P('M-17-4L-3 5V13L-17 4Z','#f6d25a')+P('M18-3L-3 5V13L18 5Z','#e5b93c'))},
+lasagne(){let s=E(106,164,86,20,SH)+E(100,158,88,21,'#fff')+E(100,155,68,13,'#e9dcd8');const w=(y,h,c)=>P(`M36 ${y}C52 ${y-5} 62 ${y+5} 80 ${y}S112 ${y-4} 126 ${y}S146 ${y+3} 150 ${y}L170 ${y-16}V${y-16+h}L150 ${y+h}C140 ${y+h+4} 118 ${y+h-3} 100 ${y+h}S56 ${y+h+4} 36 ${y+h}Z`,c);
+for(let i=0;i<4;i++){const y=140-i*22;s+=w(y,14,i%2?'#b3261e':'#c3301f')+w(y-5,7,'#fff3d6')+w(y-11,8,'#f2c75c')}s+=P('M150 63L170 47V136L150 153Z','rgba(60,10,10,.2)');s+=P('M34 66L58 46H172L152 66C152 80 146 82 144 74C140 66 132 70 130 82C128 92 120 90 120 78C116 68 104 70 100 74C96 86 88 84 86 74C80 66 70 70 68 82C66 96 56 94 56 80C54 70 36 78 34 66Z','#ffdf86');seed=5;for(let i=0;i<11;i++)s+=E(R(150,56).toFixed(0),R(63,50).toFixed(0),R(9,4).toFixed(1),R(3.4,1.8).toFixed(1),i%3?'#d98a34':'#b85a22');
+return s+T(92,50,-50,1.1,leaf())+T(108,47,48,1.1,leaf('#66b552'))},
+spaghetti(){seed=11;return plate()+nest('#f3d27f','#dcae4d',4.4,58)+P('M66 92C62 72 84 62 100 66C120 60 140 76 134 96C142 114 122 134 102 130C82 138 58 116 66 92Z','#b3261e')+P('M72 92C70 78 88 70 100 73C116 68 131 80 127 95C133 110 116 125 101 122C86 127 66 112 72 92Z','#cf3b27')+spread(26,26,()=>C(0,0,R(4.4,2.4),'#7d2a1a'),8)+spread(12,26,()=>B(-6,-1.2,12,2.4,1,'#fff3cf'),10)+T(94,92,-40,1.2,leaf())+T(110,90,45,1.2,leaf('#66b552'))},
+quiche(){seed=21;return tart('#f9d970')+spots(16,58,'#e9a93b')+spread(7,54,()=>shroom(),32)+spread(8,56,()=>carrot(),25)+spread(7,56,()=>pepper(),25)+spread(5,54,()=>pepper('#4c9a3f'),30)+spread(6,54,()=>C(0,0,8,'#c9281e')+C(0,0,6,'#f0604a')+C(0,0,2,'#ffd2a8'),30)+spread(16,58,()=>herb(),14)},
+birne(){seed=31;let s=tart('#fbeec6')+spots(12,58,'#efcd84');for(let i=0;i<8;i++){const a=i*45;s+=`<g transform="rotate(${a} 100 100) translate(100 54)">${P('M0-16C5-16 6-8 9 0C14 12 8 21 0 21C-8 21-14 12-9 0C-6-8-5-16 0-16Z','#c9bb4a')+P('M0-13C4-13 4-7 7 1C11 11 6 18 0 18C-6 18-11 11-7 1C-4-7-4-13 0-13Z','#fdf6cf')+E(0,9,2.4,4,'#d9c98a')}</g>`}
+for(let i=0;i<4;i++)s+=`<g transform="rotate(${i*90+22} 100 100) translate(100 72)">${P('M-20 0C-12-10-6 6 2-4S16-4 20 2C14 12 6 4 0 10S-16 10-20 0Z','#b8304a')+L('M-15 1C-8-5-4 7 3 0S13 0 16 3','#f2a0a6',2)}</g>`;
+return s+C(100,102,17,'#d9cdb4')+C(100,100,17,'#fffdf4')+C(100,100,12,'#f6eed8')+L('M44 92C64 74 72 116 92 98S122 128 154 104','#e79a17',3,'opacity=".8"')+spread(9,54,()=>herb(),26)},
+erbsen(){seed=41;return bowl('#fff','#8fae3c')+spots(14,56,'#a5c04e')+spread(24,56,()=>C(.8,1,5,'#5d7a22')+C(0,0,5,'#b9d45c')+C(-1.4,-1.4,1.4,'#e6f3a8'),13)+spread(6,48,()=>carrot(),30)+spread(6,48,()=>E(2,3,14,11,'rgba(40,10,20,.25)')+E(0,0,14,11,'#a4432c')+E(0,0,11.4,8.6,'#dd8265')+C(-4,-1,1.6,'#f6cbb5')+C(3,2,1.6,'#f6cbb5')+C(2,-4,1.3,'#f6cbb5'),30)+spread(9,54,()=>herb(),22)},
+tomate(){seed=51;return pan('#cf3b27')+T(-8,6,0,1,spots(16,54,'#e6573c')+spread(8,50,()=>carrot(),26)+spread(6,48,()=>shroom(),32)+spread(7,50,()=>pepper('#f0b323'),26)+spread(34,46,()=>B(-7,-1.4,14,2.8,1.4,'#fff6df'),8)+spread(8,50,()=>herb(),24))},
+pilz(){seed=61;return bowl('#5c3f6b','#e8cfa6')+L('M52 92C70 66 118 62 142 84M60 124C86 146 122 142 146 116','#f5e4c4',7)+spread(12,50,()=>shroom('#f7ead6','#96653f'),25)+spread(16,56,()=>herb(),15)},
+crepes(){let s=plate();const r=(x,y,a)=>T(x,y,a,1,B(-52,-14,108,36,17,SH)+B(-54,-18,108,36,17,'#e2a250')+B(-52,-18,102,15,8,'#f3c47a')+[-34,-12,10,30].map((v,i)=>E(v,i%2?6:-4,8,3.6,'#c47c31')).join('')+E(54,0,9,18,'#c47c31')+E(54,0,7,15,'#e9ddb0')+C(53,-7,3.6,'#f58a2c')+C(56,0,3.6,'#7d4a2e')+C(52,6,3.6,'#8dbb55')+C(56,10,2.4,'#f58a2c'));s+=r(92,72,-14)+r(96,112,-14);return s+C(152,157,24,SH)+C(149,153,24,'#fff')+C(149,153,19,'#e2571e')+C(144,148,5,'#ffab6b')+C(154,158,2,'#fff3cf')+C(149,161,2,'#fff3cf')},
+spinat(){seed=71;return plate()+nest('#7fae48','#5c8d33',7.5,58)+spread(8,48,()=>broc(),30)+spread(8,46,()=>carrot(),25)+spread(7,46,()=>shroom('#e8cda6','#8c5a36'),30)+spread(10,48,()=>B(-6,-4,12,8,4,'#b98650'),20)},
+spargel(){seed=81;let s=plate();for(let i=0;i<7;i++){const y=60+i*13;s+=T(100+(i%2?5:-5),y,-9,1,B(-56,-3,96,10,5,SH)+B(-58,-5,98,10,5,i%2?'#7fb043':'#93c255')+P('M36-6C48-8 58-3 64 0C58 4 48 7 36 6Z','#4f7f34')+[-38,-14,10].map(v=>P(`M${v}-4L${v+9} 0L${v} 4Z`,'#4f7f34')).join(''))}return s+spread(9,48,()=>cube('#fffdf6','#d8cfc0',13),24)+spread(7,48,()=>P('M-14-4C-6-9 4 1 14-5V4C4 9-6-1-14 5Z','#b23a3a')+L('M-12 0C-5-4 4 5 12-1','#f7cbb8',2.4),30)+spread(6,48,()=>shroom(),32)+spread(6,48,()=>E(0,0,9,6,'#a81f1a')+E(-1,-1,5,3,'#d7463a'),28)},
+steak(){return B(20,38,164,132,18,SH)+B(16,32,164,132,18,'#c98f57')+[52,78,104,130].map(y=>L(`M26 ${y}C70 ${y-5} 120 ${y+6} 170 ${y}`,'#b57a45',2)).join('')+P('M40 108C32 76 56 50 90 54C112 56 122 46 142 60C166 78 160 118 134 130C112 142 98 128 80 138C60 146 46 132 40 108Z',SH,'transform="translate(5 7)"')+P('M40 108C32 76 56 50 90 54C112 56 122 46 142 60C166 78 160 118 134 130C112 142 98 128 80 138C60 146 46 132 40 108Z','#f0dcc0')+P('M46 107C39 80 60 57 90 61C112 63 122 54 138 65C158 81 153 113 130 124C110 134 97 121 78 131C62 138 51 128 46 107Z','#6f3423')+P('M50 104C46 82 64 62 90 66C112 68 122 60 134 69C146 78 148 92 142 102C120 92 72 96 50 104Z','#8a4630')+[[62,78,92,130],[82,68,112,122],[102,68,132,118]].map(a=>L(`M${a[0]} ${a[1]}L${a[2]} ${a[3]}`,'#3a1711',5)).join('')+T(146,146,64,1.5,L('M0-18V18','#4d6b35',2)+[-14,-8,-2,4,10].map(y=>L(`M0 ${y}L-8 ${y-6}M0 ${y}L8 ${y-6}`,'#5f8a43',2.6)).join(''))+[[50,48],[58,44],[156,136],[42,144],[52,152]].map(a=>B(a[0],a[1],4,4,1,'#fff')).join('')},
+kartoffel(){seed=91;return pan('#6b5b52')+T(-8,6,0,1,spread(26,54,()=>E(2,3,16,12,'rgba(30,10,10,.3)')+E(0,0,16,12,'#c5812a')+E(-.5,-.5,13.6,9.8,'#f6c856')+E(4,2,6,3.6,'#dd9a37')+E(-6,-3,3,2,'#dd9a37'),17)+spread(18,54,()=>herb(),16)+spread(20,54,()=>C(0,0,1.3,'#5a2718'),10))},
+sushi(){const m=(x,y,f)=>C(x+3,y+5,25,SH)+C(x,y,25,'#1f3a2e')+C(x,y,21.5,'#fff')+[0,60,120,180,240,300].map(a=>T(x,y,a,1,E(0,-17,2.6,1.4,'#e5dcd4'))).join('')+f(x,y);const n=(x,y,a,c,l)=>T(x,y,a,1,B(-32,-11,68,34,15,SH)+B(-34,-10,68,30,14,'#fff')+B(-38,-17,76,27,13,c)+[-22,-8,6,20].map(v=>L(`M${v}-13L${v-7} 6`,l,3)).join(''));
+return B(20,34,166,140,16,SH)+B(16,28,166,140,16,'#33272c')+B(22,34,154,128,11,'#4a3a40')+n(66,66,-8,'#f9845a','#ffc2a3')+n(66,108,-8,'#c92b3c','#ee7580')+m(136,64,(x,y)=>B(x-9,y-9,18,18,4,'#f9845a')+L(`M${x-6} ${y+4}L${x+4} ${y-6}`,'#ffc2a3',3))+m(136,120,(x,y)=>C(x,y,11,'#4c9a3f')+C(x,y,8,'#c6e38f')+C(x-2,y,1.4,'#fff')+C(x+3,y+2,1.4,'#fff'))+C(48,146,8,'#a5cf57')+P('M66 148C70 136 88 138 86 148C92 154 74 160 66 148Z','#f7b6b0')+L('M96 178L186 146M100 186L190 154','#d9a05c',5)},
+apfel(){seed=101;let s=C(106,110,82,SH)+C(100,100,82,'#c67d31')+C(100,100,76,'#eebb62');const w=(r,n,k)=>{for(let i=0;i<n;i++)s+=`<g transform="rotate(${i*360/n} 100 100) translate(100 ${100-r}) scale(${k})">${P('M-17 6C-12-14 12-14 17 6C8 0-8 0-17 6Z','#c2362b')+P('M-16 8C-11-9 11-9 16 8C8 3-8 3-16 8Z','#fbe6a6')+L('M-9 3C-4-2 4-2 9 3','#e0a94b',1.6)}</g>`};w(60,13,1);w(36,8,1);w(14,4,.8);return s+spread(34,70,()=>C(0,0,1.5,'#fff'),9)},
+brulee(){seed=111;let s=C(94,112,72,SH)+C(88,104,72,'#fff')+C(88,104,63,'#d9cdd0')+C(88,105,60,'#d98a26')+spots(1,1,'#d98a26');s+=T(-12,4,0,1,spread(22,48,()=>E(0,0,R(12,5),R(8,4),R()>.5?'#b85f16':'#f0b04a','opacity=".75"'),13));return s+P('M88 104L120 78L136 96L126 122L104 126Z','#fbe7ac')+L('M88 104L60 78L46 84M88 104L70 132L74 152M88 104L104 126L100 150M88 104L120 78L124 60','#7c3a0c',2.4)+L('M56 78C66 62 82 56 98 56','#ffe2a6',5,'opacity=".8"')+T(146,136,-42,1,B(-6,14,9,64,4,SH)+E(3,3,17,23,SH)+B(-4,10,8,66,4,'#b9b3bd')+E(0,0,16,22,'#d8d3dc')+E(1,2,11,16,'#aaa3b0')+E(0,4,9,11,'#fbe7ac'))}
+};
+const pic=(k,t)=>`<svg viewBox="0 0 200 200" role="img" aria-label="Zeichnung: ${t}">${ART[k]()}</svg>`;
+
+/* ---------- Rezepte ----------
+   Zutat: [Menge für die Grundportion, Einheit, Name oder [Einzahl, Mehrzahl]]; Menge null = Text in Einheit.
+   base = Personen, für die die Mengen gelten; est = Personenzahl geschätzt, weil sie in der Quelle fehlt. */
+const EV='Evernote, ',CH=()=>'eigenes Rezept';
+const BOLO=[['Für die Bolognese',[500,'g','Rinderhackfleisch (oder gemischt mit Schwein)'],[1,'',['Zwiebel','Zwiebeln']],[2,'',['Karotte','Karotten']],[2,'Stangen','Staudensellerie'],[2,'',['Knoblauchzehe','Knoblauchzehen']],[400,'g','stückige Tomaten (Dose)'],[2,'EL','Tomatenmark'],[100,'ml','Rotwein'],[200,'ml','Rinderbrühe'],[2,'EL','Olivenöl'],[1,'TL','Salz'],[.5,'TL','schwarzer Pfeffer'],[1,'ganz',['Lorbeerblatt','Lorbeerblätter']],[50,'g','Parmesan, gerieben']]];
+const BS=['Zwiebeln, Karotten, Sellerie und Knoblauch fein würfeln.','Olivenöl in einem großen Topf erhitzen und das Gemüse bei mittlerer Hitze etwa 5 Minuten glasig dünsten.','Hackfleisch dazugeben und etwa 7 Minuten krümelig anbraten, bis es durch ist. Große Mengen in zwei Portionen anbraten.','Tomatenmark kurz mitrösten, mit Rotwein ablöschen und etwa 3 Minuten einkochen lassen.','Tomaten, Brühe und Lorbeer dazugeben, salzen und pfeffern. Zugedeckt bei niedriger Hitze 1½ bis 2 Stunden köcheln lassen, gelegentlich umrühren.','Lorbeer herausnehmen.'];
+const BT=['Tipp',['Für Kinder ganz ohne Alkohol: Rotwein durch die gleiche Menge zusätzliche Brühe ersetzen. Auch nach 2 Stunden Köcheln bleibt ein kleiner Rest Alkohol in der Soße.']];
+const BQ=CH('46a554f9-f1b2-4e7d-8785-9884f65132cd','Spaghetti Bolognese Rezept und Zutaten');
+const D=[
+{id:'bolognese',c:'Nudeln',f:'#f9c846',a:'lasagne',t:'Lasagne und Spaghetti Bolognese',v:[
+ {n:'Lasagne',a:'lasagne',base:5,m:'Soße 1½ bis 2 Stunden, dann 35–40 Minuten im Ofen',form:5,z:[...BOLO,['Zusätzlich für die Lasagne',[250,'g','Lasagneplatten ohne Vorkochen'],[60,'g','Butter (Béchamel)'],[60,'g','Mehl (Béchamel)'],[600,'ml','Milch (Béchamel)'],[150,'g','geriebener Mozzarella oder Gouda'],[null,'etwas','Muskatnuss, Salz, Pfeffer']]],s:[['Bolognese kochen',BS],['Lasagne schichten und backen',['Für die Béchamel Butter schmelzen, Mehl einrühren und 1–2 Minuten anschwitzen.','Milch nach und nach einrühren, bis die Soße glatt ist. 5 Minuten köcheln lassen, mit Muskat, Salz und Pfeffer würzen.','Eine dünne Schicht Bolognese in jede Form geben und Lasagneplatten darauflegen.','Bolognese, etwas Béchamel und Platten im Wechsel schichten. Mit Béchamel abschließen.','Mit Mozzarella oder Gouda und dem Parmesan bestreuen.','Bei 180 °C Umluft 35–40 Minuten backen, bis die Oberfläche goldbraun ist. Zwei Formen auf zwei Ebenen nach der Hälfte der Zeit tauschen.']]],x:[BT]},
+ {n:'Spaghetti',a:'spaghetti',base:4,m:'1½ bis 2 Stunden Kochzeit',z:[...BOLO,['Zusätzlich für Spaghetti',[400,'g','Spaghetti']]],s:[['Bolognese kochen',BS],['Mit Spaghetti servieren',['Spaghetti in reichlich Salzwasser al dente kochen.','Mit der Soße mischen und mit Parmesan bestreuen.']]],x:[BT]}],q:BQ},
+{id:'pasta-ziegenkaese',c:'Nudeln',f:'#a9d8c0',a:'pasta',t:'Pasta mit Schinken und Ziegenkäse-Honig-Soße',base:4,m:'20 Minuten',z:[['',[400,'g','Orecchiette'],[120,'g','roher Schinken'],[150,'g','Ziegenweichkäse'],[100,'g','Crème fraîche'],[30,'g','Walnusskerne'],[1,'',['Zitrone','Zitronen']],[1,'Pck.','Rucola'],[1,'EL','Honig'],[1,'TL','Cayennepfeffer'],[null,'etwas','Salz und Pfeffer']]],s:[['',['Nudeln in gut gesalzenem Wasser al dente garen und abgießen.','Währenddessen die Walnüsse ohne Fett bei mittlerer Hitze etwa 2 Minuten rösten, dann grob hacken.','Ziegenkäse klein würfeln, Schinken in dünne Streifen schneiden, Rucola waschen.','Für die Soße den Zitronensaft mit Crème fraîche, Honig und Cayennepfeffer glatt rühren, salzen und pfeffern.','Nudeln, Käse und Schinken mit der Soße mischen.','Auf Teller geben, Walnüsse und Rucola darüberstreuen.']]],x:[['Varianten',['Ricotta ersetzt den Ziegenkäse, Farfalle ersetzen die Orecchiette.','Vegetarisch: gebratene Zucchinischeiben statt Schinken.']]],q:'Picnic'},
+{id:'spinat-bandnudeln',c:'Nudeln',f:'#f6b8a6',a:'spinat',t:'Spinat-Bandnudeln mit Nicht-Tomatensauce und Brokkoli',z:[['',...['Spinat-Bandnudeln','Champignons','Balsamico','Soja-Geschnetzeltes','Zwiebeln','Weinessig','Möhren','Brokkoli','Senf','Paprikagewürz, Salz und Pfeffer','nach Wunsch geriebener Käse'].map(n=>[null,'',n])]],s:[['',['Champignons braten, zuletzt Balsamico dazugeben.','Soja-Geschnetzeltes mit Zwiebeln anbraten und mit einem guten Schuss Weinessig ablöschen.','Zum Kochen nach Bedarf Wasser zugeben. Es soll zum größten Teil verkochen.','Möhren und Brokkoli dazugeben.','Mit Senf, Paprikagewürz, Salz und Pfeffer würzen.','Nach Wunsch geriebenen Käse unterrühren, das macht die Sauce sämiger.']]],q:EV+'28.06.2020'},
+{id:'quiche-herzhaft',c:'Aus dem Ofen',f:'#8ec5e8',a:'quiche',t:'Quiche (herzhaft)',base:4,est:1,m:'Form Ø 28 cm, 10 + 30 Minuten im Ofen',form:4,z:[['Für den Mürbeteig',[250,'g','Mehl'],[125,'g','kalte Butter'],[1,'ganz',['Ei','Eier']],[1,'Prise','Salz'],[50,'ml','Wasser (ungefähr)'],[null,'etwas','Butter und Mehl für die Form']],['Für den Belag',[700,'g','Gemüse: Lauch, Zwiebel, Pilze, Möhre, Paprika, Mais, Tomate'],[1,'',['große Zwiebel','große Zwiebeln']],[null,'etwas','Salz und Pfeffer']],['Für den Guss',[3,'ganz',['Ei','Eier']],[200,'g','Schmand'],[100,'g','geriebener Käse'],[null,'etwas','Salz, Pfeffer und Petersilie']]],s:[['',['Quicheform einfetten und mit Mehl bestäuben. Backofen auf 180 °C (Umluft 160 °C) vorheizen.','Teig in die Form geben und 10 Minuten vorbacken.','Gemüse in der Pfanne anbraten, salzen und pfeffern.','Für den Guss die Eier verquirlen, dann Schmand, Käse und Gewürze unterrühren.','Belag auf den Teig geben, Guss darüber verteilen und weitere 30 Minuten backen.']]],q:EV+'26.09.2022'},
+{id:'quiche-birne',c:'Aus dem Ofen',f:'#e8a0b4',a:'birne',t:'Quiche mit Birne und Schinken',base:3,est:1,m:'Kleine Form, 25 Minuten im Ofen',form:3,z:[['Für den Mürbeteig',[200,'g','Mehl'],[100,'g','kalte Butter'],[1,'ganz',['Ei','Eier']],[1,'Prise','Salz'],[40,'ml','Wasser (ungefähr)']],['Für die Creme',[200,'g','Magerquark'],[2,'ganz','Eigelb'],[50,'ml','Milch (ungefähr)'],[null,'etwas','frischer Thymian'],[1,'Prise','Zucker'],[null,'etwas','Salz und Pfeffer']],['Für den Belag',[1,'',['große Birne, in Scheiben','große Birnen, in Scheiben']],[100,'g','Ziegenkäse-Rolle, in Scheiben'],[4,'Scheiben','Serrano-Schinken'],[null,'etwas','Honig, Salz und Pfeffer']]],s:[['',['Form einfetten und mit Mehl bestäuben, damit nichts anhaftet. Teig hineinlegen.','Zutaten für die Creme verrühren und auf dem Teig verteilen.','Fläche gleichmäßig mit Birne und Ziegenkäse belegen, dann komplett mit Serrano-Schinken abdecken.','Honig darüber verteilen, salzen und pfeffern.','Bei 210 °C 25 Minuten backen. Beim Abkühlen wird die Quiche wieder fester.']]],x:[['Tipps',['Ist der Teig zu pampig, vor dem Ausrollen in den Kühlschrank stellen.','Im Original kommt saure Sahne in die Creme, dann ohne Milch.']]],q:EV+'21.03.2021'},
+{id:'erbsensuppe',c:'Suppe und Saucen',f:'#f58f5b',a:'erbsen',t:'Erbsensuppe im Thermomix',base:4,m:'Gut 60 Minuten Garzeit',warn:p=>p>4?'Achte auf die Füllgrenze des Mixtopfs und koche große Mengen in zwei Durchgängen.':'',z:[['',[100,'g','Zwiebeln, halbiert'],[120,'g','durchwachsener Schinkenspeck, gewürfelt'],[100,'g','Möhren, in Stücken'],[150,'g','Porree, weiße und grüne Ringe'],[100,'g','Knollensellerie, in Stücken'],[150,'g','Kartoffeln, in Stücken'],[2,'',['Brühwürfel (für je 0,25 l)','Brühwürfel (je Würfel 1 gehäufter TL Gewürzpaste als Ersatz)']],[200,'g','Schälerbsen, grün oder gelb'],[900,'g','Wasser'],[4,'ganz',['Mett- oder Brühwürstchen','Mett- oder Brühwürstchen (Mettenden)']],[1,'EL','getrockneter Majoran'],[.25,'TL','Salz'],[2,'Prise','Pfeffer']]],s:[['',['Zwiebeln 3 Sek. / Stufe 5 zerkleinern und mit dem Spatel nach unten schieben.','Speck zugeben und 3 Min. / 100 °C / Stufe 1 dünsten.','Möhren, Sellerie und Kartoffeln zugeben und 5 Sek. / Stufe 4–5 zerkleinern.','Porree, Erbsen, Wasser, Brühwürfel, Salz und Pfeffer zugeben. Varoma mit den Würstchen aufsetzen und 60 Min. / 100 °C / umgekehrte Drehrichtung / Stufe 1 garen.','Varoma zur Seite stellen, Suppe abschmecken und heiß mit den Würstchen servieren.']]],x:[['Offen',['Wann der Majoran dazukommt, steht nicht in der Notiz.']]],q:EV+'03.01.2021'},
+{id:'tomatensauce',c:'Suppe und Saucen',f:'#bfe0a0',a:'tomate',t:'Einfache, leckere und schnelle Tomatensauce',z:[['',...['Möhren, mit dem Sparschäler in Scheiben geschnitten','Zwiebeln, in kleinen Streifen','Paprika, in Stücken','Pilze','Tomaten in Stücken (Dose)','Wasser','Tomatenmark mit Basilikum','Knoblauch','Gartenkräuter (TK)','Salz und Pfeffer','geriebener Mozzarella'].map(n=>[null,'',n])]],s:[['',['Möhren und Zwiebeln zusammen in die Pfanne geben, Paprika und Pilze gleich hinterher. Salzen und pfeffern.','Alles anbraten, aber nicht zu Tode kochen.','Tomaten, Wasser und Tomatenmark dazugeben.','Knoblauch, Gartenkräuter und Salz dazugeben.','Zum Schluss den geriebenen Mozzarella unterrühren.']]],q:EV+'14.05.2022'},
+{id:'pilzsauce',c:'Suppe und Saucen',f:'#f9c846',a:'pilz',t:'Pilzsauce',z:[['',...['Pilze','Zwiebel','Sahne oder Crème fraîche','300 ml Gemüsebrühe','Mehl und Butter für die Mehlschwitze','Petersilie oder Tiefkühlkräuter','Salz und Pfeffer'].map(n=>[null,'',n])]],s:[['',['Pilze in kleine Scheiben schneiden und anbraten. Gegen Ende die Zwiebel in kleinen Stücken dazugeben.','Sahne oder Crème fraîche dazugeben, dann die Gemüsebrühe.','Mehlschwitze einrühren. Bei Bedarf mit mehr Mehlschwitze und Wasser strecken.','Petersilie oder Tiefkühlkräuter dazugeben, salzen und pfeffern.']]],q:EV+'03.01.2021'},
+{id:'steak',c:'Pfanne und mehr',f:'#a9d8c0',a:'steak',t:'Steak',m:'10–20 Minuten im Ofen',z:[['',...['Steak','Salz','Rapsöl'].map(n=>[null,'',n])]],s:[['',['Backofen auf 150 °C vorheizen.','Steak von beiden Seiten salzen.','In der heißen Pfanne mit Rapsöl von jeder Seite 2 Minuten anbraten.','Je nach gewünschter Garstufe im Ofen fertig garen.']]],tab:[['Medium rare','10 Minuten'],['Medium','15 Minuten'],['Well done','20 Minuten']],x:[['Tipps',['Beim ersten Versuch waren 15 Minuten zu sehr durch. Nächstes Mal 12 Minuten versuchen.','Test am Handballen: Zeigefinger = medium rare, Mittelfinger = medium, Ringfinger = medium well, kleiner Finger = durch.','Video dazu: <a href="https://www.youtube.com/watch?v=uvrYNvzDcEs">Steak richtig braten (Chefkoch)</a>']]],q:EV+'03.01.2021'},
+{id:'bratkartoffeln',c:'Pfanne und mehr',f:'#e8a0b4',a:'kartoffel',t:'Bratkartoffeln',z:[['',...['Kartoffeln','Muskat','Paprikapulver','Salz und Pfeffer'].map(n=>[null,'',n])]],s:[],x:[['Offen',['In der Notiz stehen nur die Gewürze, keine Zubereitung.']]],q:EV+'03.01.2021'},
+{id:'spargel',c:'Pfanne und mehr',f:'#f58f5b',a:'spargel',t:'Spargel mit Gemüse und Speck',z:[['',...['grüner Spargel','Balsamico und etwas Zucker','Pilze','Möhren','Sojageschnetzeltes','Weinessig','Feta','Speck','getrocknete Tomaten','Zwiebel','Salz und Pfeffer'].map(n=>[null,'',n])]],s:[['',['Spargel mit Salz und Pfeffer anbraten. Sobald er Farbe hat, mit Balsamico und etwas Zucker vermischen und den Herd herunterdrehen.','Sojageschnetzeltes mit Weinessig ablöschen.']]],x:[['Offen',['Wie die übrigen Zutaten dazukommen, steht nicht in der Notiz.']]],q:EV+'10.06.2020'},
+{id:'crepes',c:'Pfanne und mehr',f:'#8ec5e8',a:'crepes',t:'Gefüllte Crêpes',z:[['Für die Füllung',...['Weißkohl','Pilze','Möhren','Rindfleisch','Zwiebel','Ingwer','Knoblauch','Öl','Salz und Pfeffer'].map(n=>[null,'',n])],['Dazu',[null,'','Soße süß-sauer']]],s:[],x:[['Offen',['In der Notiz stehen nur die Zutaten der Füllung, keine Zubereitung.']]],q:EV+'27.05.2023'},
+{id:'sushi',c:'Pfanne und mehr',f:'#f9c846',a:'sushi',t:'Sushi',z:[['Asia-Laden',...['Reis','Blätter','Soja-Sauce','Wasabi','Ingwer','Teriyaki-Sauce','Tofu','Wasabi-Erdnüsse (wenn ich schon da bin …)'].map(n=>[null,'',n])],['Supermarkt',...['Frischkäse (vegan)','Avocado','Mayo (vegan)','Gurke','Möhre','Paprika','Lachs','Thunfisch'].map(n=>[null,'',n])]],s:[],x:[['Offen',['Die Notiz ist eine reine Einkaufsliste, ohne Zubereitung.']]],q:EV+'15.01.2022'},
+{id:'pfannkuchen',c:'Süßes',f:'#8ec5e8',a:'pancake',t:'Pfannkuchen',base:4,m:'8–10 Stück für 4 Personen, 15 Minuten Ruhezeit',z:[['',[250,'g','Mehl'],[500,'ml','Milch'],[3,'ganz',['großes Ei','große Eier']],[.5,'TL','Salz'],[1,'EL','Zucker'],[28,'g','Butter, geschmolzen, für den Teig'],[28,'g','Butter oder Öl zum Ausbacken']]],s:[['',['Mehl, Salz und Zucker in einer großen Schüssel vermischen.','Eier und Milch langsam einrühren, bis der Teig glatt ist. Geschmolzene Butter unterrühren.','Teig zugedeckt 15 Minuten ruhen lassen.','Etwas Butter oder Öl in einer beschichteten Pfanne bei mittlerer Hitze erhitzen.','Eine Kelle Teig hineingeben, schwenken und etwa 1½ Minuten goldbraun backen.','Wenden und die zweite Seite etwa 1 Minute backen.']]],x:[['Tipps',['Herzhaft: Zucker weglassen.','Der Teig kann auch über Nacht im Kühlschrank ruhen.']],['Für den Kindergeburtstag: vorbereiten und kalt essen',['Pfannkuchen auskühlen lassen und mit Backpapier dazwischen stapeln. Dann bestreichen, aufrollen und in Stücke schneiden.','Abgedeckt oder in einer Dose aufbewahren, damit sie nicht austrocknen. Süße Pfannkuchen halten ein paar Stunden bei Zimmertemperatur.','Mit Frischkäse, Käse oder Schinken gefüllte Pfannkuchen bis kurz vor dem Essen kühl stellen.','Süße Füllungen: Schokocreme, Marmelade, dickes Apfelmus, Frischkäse mit Marmelade oder Honig. Zimt-Zucker auf die noch warmen Pfannkuchen streuen.','Herzhafte Füllungen: Frischkäse, dünne Scheiben milder Gouda oder Butterkäse, Schmelzkäse, dünner Kochschinken.','Erst kurz vor dem Essen: Puderzucker und frisches Obst. Gurke und Tomate als Rohkost daneben stellen.','Süße und herzhafte Pfannkuchen getrennt beschriften. Bei Nuss-Nougat-Creme nach Nussallergien fragen.']]],q:CH('36df412b-ae7c-423f-8c5f-15c84b863a05','Klassisches Pfannkuchen-Rezept')},
+{id:'apfelkuchen',c:'Süßes',f:'#bfe0a0',a:'apfel',t:'Apfelkuchen von Silke',base:12,est:1,m:'Ca. 30 Minuten im Ofen',form:12,z:[['',[250,'g','Butter'],[250,'g','Zucker'],[350,'g','Mehl'],[5,'ganz',['Ei','Eier']],[1,'Pck.','Backpulver'],[1,'Pck.','Vanillezucker'],[1000,'g','geschälte Äpfel']]],s:[['',['Alle Zutaten außer den Äpfeln auf Zimmertemperatur bringen und zusammen mischen.','Äpfel würfeln und schon in der Schüssel unter den Teig heben.','Bei 200 °C ca. 30 Minuten backen.']]],x:[['Varianten',['Mit 2 Gläsern Kirschen statt Äpfeln.','Aprikosen oder anderes Obst gehen auch.']]],q:EV+'13.09.2025 („Oma’s Apfel Kuchen“)'},
+{id:'creme-brulee',c:'Süßes',f:'#e8a0b4',a:'brulee',t:'Crème brûlée',base:4,m:'Ca. 40 Minuten im Ofen, mindestens 2 Stunden Kühlzeit',z:[['Ein Förmchen je Person',[1,'',['Vanilleschote','Vanilleschoten']],[200,'ml','Milch (3,5 % Fett)'],[250,'g','Sahne'],[4,'ganz','Eigelb'],[50,'g','Zucker'],[60,'g','brauner Zucker zum Karamellisieren']]],s:[['',['Vanillemark und Schote mit der Milch kurz aufkochen, dann zugedeckt 10 Minuten ziehen lassen.','Ofen auf 140 °C Ober-/Unterhitze (Umluft 120 °C) vorheizen.','Sahne zur Milch geben und unter Rühren erhitzen, nicht kochen.','Eigelb und Zucker einige Minuten cremig schlagen, die Sahnemilch unter Rühren zugießen.','Feuerfeste Förmchen (je 125 ml) in eine Auflaufform stellen. Heißes Wasser angießen, bis sie zu etwa zwei Dritteln im Wasser stehen (etwa 500 ml bei 4 Förmchen).','Masse bis knapp unter den Rand einfüllen und etwa 40 Minuten im Ofen stocken lassen.','Ganz abkühlen lassen, dann mindestens 2 Stunden kalt stellen.','Kurz vor dem Servieren je 2–3 TL braunen Zucker daraufstreuen und flambieren, bis er karamellisiert.']]],x:[['Tipps',['Beim ersten Versuch nicht gelungen, war zu flüssig.','Ohne Flambiergerät: Ofengrill auf 200 °C vorheizen und die gezuckerten Förmchen wenige Minuten hineinstellen. Dabeibleiben, der Zucker verbrennt schnell.']]],q:EV+'03.01.2021, nach <a href="https://www.einfachbacken.de/rezepte/creme-brulee-so-gelingt-es-dir-garantiert">einfachbacken.de</a>'}
+];
+
+/* ---------- Rechnen und Anzeigen ---------- */
+const $=i=>document.getElementById(i);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('rb:'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('rb:'+k,JSON.stringify(v))}catch{}};
+const de=n=>n.toLocaleString('de-DE',{maximumFractionDigits:2});
+const frac=(n,s)=>{n=Math.max(s,Math.round(n/s)*s);const w=Math.floor(n),r=n-w;return (w||!r?w:'')+({.25:'¼',.5:'½',.75:'¾'}[r]||'')};
+function amount([n,u,name],k){
+  if(n===null)return[u,name];
+  const v=n*k;let a,one=v<=1;
+  if(u==='g'||u==='ml'){const r=v>=100?Math.round(v/5)*5:Math.max(1,Math.round(v));a=r>=1000?de(r/1000)+(u==='g'?' kg':' l'):r+' '+u}
+  else if(u==='ganz'||u==='Prise'){const r=Math.max(1,Math.round(v));one=r===1;a=r+(u==='Prise'?(one?' Prise':' Prisen'):'')}
+  else if(u==='EL'||u==='TL')a=frac(v,.25)+' '+u;
+  else{const x=Math.max(.5,Math.round(v*2)/2);one=x<=1;a=frac(v,.5)+(u?' '+(one?{Stangen:'Stange',Scheiben:'Scheibe'}[u]||u:u):'')}
+  return[a,Array.isArray(name)?name[one?0:1]:name]
+}
+/* Bring liest die Zutaten serverseitig aus den Seiten in r/ (schema.org/Recipe). Das geht nur unter der öffentlichen Adresse. */
+const SITE='https://rezepte.gyn-bochum.de',OWN=location.origin===SITE;
+const bring=()=>{const b=view().base||1;return'https://api.getbring.com/rest/bringrecipes/deeplink?url='+encodeURIComponent(`${SITE}/r-${key()}.html`)+`&source=web&baseQuantity=${b}&requestedQuantity=${ppl||b}`};
+let cur=null,vi=0,ppl=0;
+const view=()=>cur.v?{...cur,...cur.v[vi]}:cur;
+const key=()=>cur.id+(cur.v?'-'+vi:'');
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function home(){
+  const q=plain($('q').value.trim());
+  const hit=D.filter(d=>!q||plain(d.t+' '+(d.v||[d]).flatMap(x=>x.z.flatMap(g=>g.slice(1).map(i=>[].concat(i[2]).join(' ')))).join(' ')).includes(q));
+  $('toc').innerHTML=[...new Set(hit.map(d=>d.c))].map(c=>`<section><h2>${c}</h2><div class="g">${hit.filter(d=>d.c===c).map(d=>`<a href="#${d.id}" style="background:${d.f}">${pic(d.a,d.t)}<b>${d.t}</b><span>${d.base||d.v?'Mengen nach Personenzahl':'Ohne Mengenangaben'}</span></a>`).join('')}</div></section>`).join('')||'<p id="none">Kein Rezept gefunden. Versuch es mit einer anderen Zutat.</p>';
+}
+function ingredients(){
+  const r=view(),k=r.base?ppl/r.base:1,done=get('ok:'+key(),[]);let i=0;
+  $('ing').innerHTML=`<h2>Zutaten${r.base?` für ${ppl} ${ppl===1?'Person':'Personen'}`:''}</h2>`+r.z.map(([h,...l])=>(h?`<h3>${h}</h3>`:'')+`<ul class="i${r.base?'':' x'}">`+l.map(z=>{const[a,n]=amount(z,k),id=i++;return`<li><label><input type="checkbox" id="z${id}" data-i="${id}"${done.includes(id)?' checked':''}>${r.base?`<b>${a}</b>`:''}<span>${n}</span></label></li>`}).join('')+'</ul>').join('')+`<div class="bt">${OWN?`<a class="cp" href="${bring()}">In Bring übernehmen</a>`:''}<button class="cp${OWN?' two':''}" id="zettelgo">Einkaufszettel erstellen</button><button class="cp two" id="copy">Zutaten kopieren</button></div><p class="hint">Was du oben abhakst, hast du schon zu Hause. Es kommt nicht auf den Einkaufszettel.</p>`;
+  const n=$('note');if(n){const t=[];if(r.form){const f=Math.max(1,Math.ceil(ppl/r.form-.2));t.push(f===1?'Dafür reicht 1 Form.':`Dafür brauchst du etwa ${f} Formen.`)}if(r.est)t.push(`Geschätzt: Das Originalrezept nennt keine Personenzahl, ich rechne mit ${r.base} je Form.`);const w=r.warn?.(ppl);if(w)t.push(w);n.textContent=t.join(' ')}
+}
+function setP(n,type){n=Math.round(+n);if(!(n>=1))return;ppl=Math.min(99,n);put('p:'+key(),ppl);if(!type)$('ppl').value=ppl;ingredients()}
+function dish(){
+  const r=view();ppl=r.base?get('p:'+key(),r.base):0;
+  $('hero').style.background=cur.f;
+  $('hero').innerHTML=`<div class="w"><a class="back" href="#inhalt">Zurück zum Inhalt</a><div class="h">${pic(r.a,r.n||r.t)}<div><h1>${cur.t}</h1>${r.m?`<p>${r.m}</p>`:''}${cur.v?`<div class="var">${cur.v.map((x,i)=>`<button data-v="${i}" aria-pressed="${i===vi}">${x.n}</button>`).join('')}</div>`:''}${r.base?`<div class="st"><button data-d="-1" aria-label="Eine Person weniger">−</button><input id="ppl" type="number" inputmode="numeric" min="1" max="99" value="${ppl}"><button data-d="1" aria-label="Eine Person mehr">+</button><label for="ppl">Personen</label></div><p class="n" id="note"></p>`:'<p class="n">In der Notiz stehen keine Mengen, deshalb gibt es hier noch nichts umzurechnen.</p>'}</div></div></div>`;
+  $('steps').innerHTML=(r.s.length?'<h2>Zubereitung</h2>':'')+r.s.map(([h,l])=>(h?`<h3>${h}</h3>`:'')+`<ol>${l.map(x=>`<li>${x}</li>`).join('')}</ol>`).join('')+(r.tab?`<h3>Zeit im Ofen</h3><table>${r.tab.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</table>`:'')+(r.x||[]).map(([h,l])=>`<h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')+`<p class="src">Quelle: ${cur.q}</p>`;
+  ingredients()
+}
+/* Einkaufszettel: #zettel-<Personen>-<weggelassene Zutaten>-<Zettelnummer>-<Rezept>.
+   Die Haken gleicht ein Google-Skript über die Zettelnummer ab; ohne Netz warten sie in zt.offen. */
+const SYNC='https://script.google.com/macros/s/AKfycbxhjrUFtRuLealcVT7XLqkiSlhzFvcYZOfcjpDfnuzbULacMxGF5bE-3aaR679rNT9I8A/exec';
+let zt=null,uhr=0,laeuft=false;
+const boxes=()=>[...$('zl').querySelectorAll('input')];
+const status=t=>{if(OWN)$('zm').textContent=t};
+async function sync(){
+  clearTimeout(uhr);
+  if(!OWN||!zt||$('zettel').hidden||laeuft)return;
+  if(document.hidden&&!Object.keys(zt.offen).length)return;
+  laeuft=true;const z=zt,sent={...z.offen},c=Object.entries(sent).map(([n,v])=>n+':'+v).join(',');
+  try{
+    const a=new AbortController(),to=setTimeout(()=>a.abort(),15000);
+    const j=await(await fetch(`${SYNC}?id=${z.id}${c?'&haken='+c:''}`,{credentials:'omit',signal:a.signal})).json();clearTimeout(to);
+    if(!j.h)throw 0;
+    for(const n in sent)if(z.offen[n]===sent[n])delete z.offen[n];
+    put(z.k+':offen',z.offen);
+    if(z===zt){boxes().forEach(b=>{const n=b.dataset.i;if(!(n in z.offen))b.checked=j.h[n]===1});put(z.k,boxes().filter(b=>b.checked).map(b=>+b.dataset.i));count();status('Gemeinsamer Zettel: Wer den Link hat, sieht die Haken der anderen nach ein paar Sekunden.')}
+  }catch{if(z===zt)status('Gerade keine Verbindung. Deine Haken sind gespeichert und werden später abgeglichen.')}
+  laeuft=false;uhr=setTimeout(sync,z===zt&&Object.keys(z.offen).length?1500:6000)
+}
+function haken(l){l.forEach(b=>zt.offen[b.dataset.i]=b.checked?1:0);put(zt.k+':offen',zt.offen);put(zt.k,boxes().filter(b=>b.checked).map(b=>+b.dataset.i));count();clearTimeout(uhr);uhr=setTimeout(sync,400)}
+function zettel(m){
+  const d=D.find(x=>m[4]===x.id||(x.v&&x.v.some((_,i)=>m[4]===x.id+'-'+i)));if(!d)return false;
+  cur=d;vi=d.v?+m[4].slice(d.id.length+1)||0:0;const r=view();ppl=r.base?Math.min(99,Math.max(1,+m[1])):0;
+  const skip=m[2]==='n'?[]:m[2].split('x').map(Number),k=r.base?ppl/r.base:1;let i=0;
+  const items=r.z.flatMap(g=>g.slice(1)).map(z=>[i++,...amount(z,k)]).filter(x=>!skip.includes(x[0]));
+  zt={k:'zt:'+m[3],id:m[3],offen:get('zt:'+m[3]+':offen',{}),items,t:`Einkaufszettel: ${r.n==='Spaghetti'?'Spaghetti Bolognese':r.n||cur.t}`,p:ppl?`Für ${ppl} ${ppl===1?'Person':'Personen'}`:''};
+  const ok=get(zt.k,[]);
+  $('zh').style.background=cur.f;
+  $('zh').innerHTML=pic(r.a,r.n||r.t)+`<div><h1>${zt.t.slice(16)}</h1><p>Einkaufszettel${zt.p?', '+zt.p.replace('Für','für'):''}</p></div>`;
+  $('zl').innerHTML=items.map(([n,a,t])=>`<li><label><input type="checkbox" id="e${n}" data-i="${n}"${ok.includes(n)?' checked':''}><span>${a?`<b>${a}</b>`:''}${t}</span></label></li>`).join('');
+  $('zb').innerHTML=(OWN?'<button class="cp" id="zshare">Link verschicken</button>':'')+`<button class="cp${OWN?' two':''}" id="ztext">Als Text kopieren</button><button class="cp two" id="zclear">Haken entfernen</button>`;
+  $('zm').textContent=OWN?'Haken werden abgeglichen …':'Verschicken und gemeinsam abhaken geht auf rezepte.gyn-bochum.de.';
+  $('zr').href='#'+d.id;count();return true
+}
+function count(){const a=[...$('zl').querySelectorAll('input')],n=a.filter(x=>x.checked).length;$('zs').textContent=!a.length?'Alles schon zu Hause.':n===a.length?'Alles im Wagen.':`${n} von ${a.length} erledigt`}
+const flash=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1800)};
+async function copy(b,t){try{await navigator.clipboard.writeText(t);flash(b,'Kopiert')}catch{flash(b,'Kopieren nicht möglich')}}
+function route(){
+  const m=location.hash.slice(1).match(/^zettel-(\d+)-(n|[\dx]+)-(k[a-z0-9]{10})-(.+)$/),z=!!m&&zettel(m);
+  $('zettel').hidden=!z;if(z){$('home').hidden=$('dish').hidden=true;scrollTo(0,0);sync();return}
+  const d=D.find(x=>x.id===location.hash.slice(1));cur=d||null;
+  $('home').hidden=!!d;$('dish').hidden=!d;
+  if(d){vi=d.v?get('v:'+d.id,0):0;dish()}else home();
+  scrollTo(0,0)
+}
+$('q').addEventListener('input',home);
+$('hero').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d)setP(ppl+ +b.dataset.d);else{vi=+b.dataset.v;put('v:'+cur.id,vi);dish()}});
+$('hero').addEventListener('input',e=>{if(e.target.id==='ppl')setP(e.target.value,1)});
+$('hero').addEventListener('change',e=>{if(e.target.id==='ppl')e.target.value=ppl});
+$('ing').addEventListener('change',e=>put('ok:'+key(),[...$('ing').querySelectorAll(':checked')].map(x=>+x.dataset.i)));
+$('ing').addEventListener('click',async e=>{if(e.target.id!=='copy')return;const t=[...$('ing').querySelectorAll('label')].filter(l=>!l.querySelector('input').checked).map(l=>[...l.querySelectorAll('b,span')].map(x=>x.textContent).filter(Boolean).join(' ')).join('\n');try{await navigator.clipboard.writeText(t);e.target.textContent='Kopiert'}catch{e.target.textContent='Kopieren nicht möglich'}setTimeout(()=>{if($('copy'))$('copy').textContent='Zutaten kopieren'},1800)});
+$('ing').addEventListener('click',e=>{if(e.target.id!=='zettelgo')return;const c=[...$('ing').querySelectorAll(':checked')].map(x=>x.dataset.i).join('x');const id='k'+[...crypto.getRandomValues(new Uint8Array(10))].map(x=>'abcdefghijklmnopqrstuvwxyz234567'[x%32]).join('');location.hash=`zettel-${ppl}-${c||'n'}-${id}-${key()}`});
+$('zl').addEventListener('change',e=>haken([e.target]));
+for(const x of['visibilitychange','online','focus'])addEventListener(x,()=>zt&&sync(),true);
+$('zb').addEventListener('click',async e=>{const b=e.target;
+  if(b.id==='zclear'){const l=boxes().filter(x=>x.checked);l.forEach(x=>x.checked=false);if(l.length)haken(l)}
+  if(b.id==='ztext')copy(b,[zt.t,zt.p,'',...zt.items.map(x=>'- '+[x[1],x[2]].filter(Boolean).join(' '))].join('\n'));
+  if(b.id==='zshare'){const u=location.href,t=zt.t+(zt.p?' ('+zt.p.replace('Für','für')+')':'');if(navigator.share){try{await navigator.share({title:t,text:t,url:u})}catch(x){if(x.name!=='AbortError')copy(b,u)}}else copy(b,t+'\n'+u)}});
+addEventListener('hashchange',route);route();
+</script>
+</body></html>
